@@ -9,12 +9,18 @@ export function listen(app) {
   const copy = m => { const K = app.kit(), r = app.rig(); if (m.clip) return new K.Clip(m.clip, r); if (m.walk) return new K.Walk(m, r); if (m.fight) return new K.Fight(m, r); if (m.ride) { const g = new K.Ride(m, r); g.f = g; return g; } return null; };
   const lengthOf = m => { const g = copy(m); if (!g) return null; while (!g.over && g.t < 62) g.step(1 / 60); return +g.t.toFixed(2); };
   const checked = id => { const m = find(id), g = copy(m); if (!g || m.ride) throw Error('The checks are for moves on the ground: on foot, fighting, and moves made here. Look at flying and plane moves with look.'); return app.kit().check(g, m.clip ? m.clip.length * (m.clip.loop ? 2 : 1) : lengthOf(m)); };
+  // when nobody says when: the start, the end, and the four moments furthest from standing, kept apart from each other
+  const telling = (m, total) => {
+    const g = copy(m), even = [0, .2, .4, .6, .8, 1].map(x => x * total * .98); if (!g || m.ride) return even; const far = [], first = structuredClone(g.f.bones);
+    while (g.t < total * .98) { g.step(1 / 60); let d = 0; for (const n in first) { const q = g.f.bones[n]; if (q && !/Fingers|Thumb/.test(n)) d += 1 - Math.abs(q.reduce((a, v, i) => a + v * first[n][i], 0)); } far.push([g.t, d]); }
+    const out = [0, total * .98], gap = total / 14; for (const [t, d] of far.sort((a, b) => b[1] - a[1])) { if (out.length === 6) break; if (d > .01 && out.every(o => Math.abs(o - t) > gap)) out.push(t); } return out.length === 6 ? out.sort((a, b) => a - b) : even;
+  };
   async function picture({ id, times, views, who, width = 360 }) {
     const s = app.state(), was = { id: s.move.id, T: s.T, paused: s.paused, now: { ...app.now } }; if (s.playing && id) throw Error('Somebody is playing right now. Leave id out to see what is on the screen, or stop free play first.');
     const dpr = app.gl.getPixelRatio(), W = Math.max(160, Math.min(640, width)), H = Math.round(W * 1.12), out = document.createElement('canvas'), g = out.getContext('2d'); window.app.manual = true;
     try {
       if (!id) { out.width = 960; out.height = Math.round(960 * innerHeight / innerWidth); app.frame(0); g.drawImage(app.canvas, 0, 0, out.width, out.height); return out.toDataURL('image/jpeg', .82); }
-      find(id); app.open(find(id).id); const total = app.state().total; views = (views?.length ? views : ['side', 'front']).slice(0, 4); times = (times?.length ? times : [0, .2, .4, .6, .8, 1].map(x => x * total * .98)).slice(0, 12).map(t => Math.max(0, Math.min(total, +t)));
+      find(id); app.open(find(id).id); const total = app.state().total; views = (views?.length ? views : ['side', 'front']).slice(0, 4); times = (times?.length ? times : telling(find(id), total)).slice(0, 12).map(t => Math.max(0, Math.min(total, +t)));
       if (times.length * views.length > 24) throw Error('At most 24 pictures at once: fewer times or fewer views.'); out.width = W * times.length; out.height = H * views.length; if (out.width > 4320) throw Error('That sheet is too wide: a smaller width or fewer times.');
       document.body.classList.add('clean', 'sheet'); app.gl.setPixelRatio(1); app.gl.setSize(W, H, false); app.comp.setPixelRatio(1); app.comp.setSize(W, H); app.cam.aspect = W / H; app.cam.clearViewOffset(); app.cam.updateProjectionMatrix();
       for (let x = 0; x < times.length; x++) { app.setPause(true); app.seek(times[x]); for (let y = 0; y < views.length; y++) { const v = VIEWS[views[y]]; if (!v) throw Error('views: ' + Object.keys(VIEWS).join(', ')); app.viewAt(v[0] - 0, v[1], v[2]); app.frame(0); g.drawImage(app.canvas, x * W, y * H); g.font = '500 15px Outfit,sans-serif'; g.fillStyle = '#000a'; g.fillRect(x * W, y * H, 132, 24); g.fillStyle = '#fff'; g.fillText(`${times[x].toFixed(2)} s  ${views[y]}`, x * W + 8, y * H + 17); } }
