@@ -1,0 +1,25 @@
+# what gets built
+build/
+build-linux/
+/motion/out/
+/motion/program/web.zip
+/motion/program/clips.md
+/motion/program/*.syso
+*.asi
+*.dll
+*.exe
+*.lib
+*.obj
+*.pdb
+__pycache__/
+.riptide-*/
+
+# Riptide Motion's notes and moves
+Riptide Motion Files/
+
+# never: the game's files and anything taken out of them, saves
+*.rpf
+*.xvd
+*.ymt
+*.awc
+*.sav

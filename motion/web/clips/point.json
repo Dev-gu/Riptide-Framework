@@ -1,0 +1,212 @@
+{
+ "id": "point",
+ "name": "Point",
+ "note": "That one over there.",
+ "length": 2.2,
+ "loop": false,
+ "keys": [
+  {
+   "t": 0,
+   "pose": {
+    "Rraise": 4,
+    "Rswing": 40,
+    "Rspread": 7,
+    "Relbow": 18,
+    "RelbowOut": 8,
+    "Rpalm": 18,
+    "Rfist": 0.3,
+    "Rwrist": 0,
+    "Rshrug": 0,
+    "bend": 0,
+    "side": 0,
+    "twist": 0,
+    "headYaw": 0,
+    "headPitch": 0,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "t": 0.2,
+   "pose": {
+    "Rraise": 16,
+    "Rswing": 40,
+    "Rspread": 7,
+    "Relbow": 72,
+    "RelbowOut": 8,
+    "Rpalm": 18,
+    "Rfist": 0.6,
+    "Rwrist": 0,
+    "Rshrug": 0,
+    "bend": 2,
+    "side": 0,
+    "twist": -8,
+    "headYaw": 0,
+    "headPitch": 0,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    -0.006,
+    0.992,
+    -0.01
+   ]
+  },
+  {
+   "t": 0.44,
+   "pose": {
+    "Rraise": 93,
+    "Rswing": 8,
+    "Rspread": 0,
+    "Relbow": 8,
+    "RelbowOut": 30,
+    "Rpalm": 70,
+    "Rfist": 0.7,
+    "Rwrist": 0,
+    "Rshrug": 5,
+    "bend": 5,
+    "side": 0,
+    "twist": 12,
+    "headYaw": -10,
+    "headPitch": 2,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0.004,
+    0.988,
+    0.05
+   ]
+  },
+  {
+   "t": 0.6,
+   "pose": {
+    "Rraise": 89,
+    "Rswing": 8,
+    "Rspread": 0,
+    "Relbow": 13,
+    "RelbowOut": 30,
+    "Rpalm": 70,
+    "Rfist": 0.7,
+    "Rwrist": 0,
+    "Rshrug": 4,
+    "bend": 4,
+    "side": 0,
+    "twist": 10,
+    "headYaw": -9,
+    "headPitch": 2,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0.004,
+    0.99,
+    0.045
+   ]
+  },
+  {
+   "t": 1.4,
+   "pose": {
+    "Rraise": 88,
+    "Rswing": 10,
+    "Rspread": 0,
+    "Relbow": 15,
+    "RelbowOut": 30,
+    "Rpalm": 68,
+    "Rfist": 0.7,
+    "Rwrist": 0,
+    "Rshrug": 3,
+    "bend": 4,
+    "side": 0,
+    "twist": 9,
+    "headYaw": -6,
+    "headPitch": 1,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0.006,
+    0.99,
+    0.044
+   ]
+  },
+  {
+   "t": 1.85,
+   "pose": {
+    "Rraise": 24,
+    "Rswing": 40,
+    "Rspread": 7,
+    "Relbow": 40,
+    "RelbowOut": 8,
+    "Rpalm": 18,
+    "Rfist": 0.4,
+    "Rwrist": 0,
+    "Rshrug": 0,
+    "bend": 0,
+    "side": 0,
+    "twist": 2,
+    "headYaw": 0,
+    "headPitch": 0,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0.002,
+    0.995,
+    0.012
+   ]
+  },
+  {
+   "t": 2.2,
+   "pose": {
+    "Rraise": 4,
+    "Rswing": 40,
+    "Rspread": 7,
+    "Relbow": 18,
+    "RelbowOut": 8,
+    "Rpalm": 18,
+    "Rfist": 0.3,
+    "Rwrist": 0,
+    "Rshrug": 0,
+    "bend": 0,
+    "side": 0,
+    "twist": 0,
+    "headYaw": 0,
+    "headPitch": 0,
+    "headRoll": 0,
+    "pelvisRoll": 0,
+    "Lelbow": 16,
+    "Lraise": 4,
+    "Lswing": 40
+   },
+   "hips": [
+    0,
+    1,
+    0
+   ]
+  }
+ ]
+}

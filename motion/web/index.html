@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Riptide Motion</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script></head><body>
+<canvas id="c" aria-label="3D view of the character"></canvas>
+<div id="ui">
+  <aside id="left"><h1>Riptide Motion</h1>
+    <label class="pick">Animation version <select id="build"></select></label>
+    <nav id="moves"></nav>
+    <button id="new">New animation</button><button id="fly" class="main">Play it yourself</button></aside>
+  <aside id="right"><h2 id="ttl"></h2><p id="note"></p>
+    <section id="maker" hidden></section>
+    <div class="two" id="verdict"><button data-v="good">Looks good</button><button data-v="fix">Needs work</button></div>
+    <label for="text">What should change?</label><textarea id="text" rows="4" placeholder="Say what looks off, in your own words"></textarea>
+    <div class="two"><button id="stamp">Mark this spot</button><button id="copy">Copy all notes</button></div>
+    <ul id="stamps"></ul>
+    <h3>Tune it live</h3><div id="tune"></div><button id="untune">Reset tuning</button>
+    <p id="saved" role="status"></p></aside>
+  <footer id="bar"><div class="seek"><button id="play">Pause</button><button id="back1" aria-label="One frame back">Frame back</button><button id="fwd1" aria-label="One frame forward">Frame on</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the move"><output id="clock"></output></div>
+    <div class="opts"><span class="set" id="rate"></span><span class="set" id="view"></span>
+      <label class="pick">Character <select id="who"></select></label><label class="pick">Time <select id="time"></select></label><label class="pick">Graphics <select id="qual"><option value="high">High</option><option value="low">Fast</option></select></label></div></footer>
+</div>
+<div id="hud"><div id="speed"></div><div id="keys"></div></div>
+<div id="dot" hidden></div>
+<div id="load">Loading</div>
+<script type="module" src="main.js"></script></body></html>
