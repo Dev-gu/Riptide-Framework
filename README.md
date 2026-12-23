@@ -7,9 +7,9 @@ Everything behind [Riptide](https://github.com/Dev-gu/Riptide), the all-in-one s
 | Folder | What is in it |
 | --- | --- |
 | [`motion/`](motion) | **Riptide Motion**, the desktop app where the animations are made. Walk, run, climb, fight and fly in a small city, make your own moves, export them for a mod. Agents can connect to it and work in it. |
-| [`natives/`](natives) | The game's native functions: all 6,829 known ones, and the 576 Riptide calls, with notes and a working example of each. |
+| [`natives/`](natives) | The game's native functions: all 6,829 known ones, and the 580 Riptide calls, with notes and a working example of each. |
 | [`research/`](research) | What was found out about how the game works: skeletons and animation, flight, effects, garages, weapons, wardrobe, weather and more. |
-| [`riptide/`](riptide) | Riptide's complete source (version 1.22.0): the menu engine, the addon interface, every feature, its data files, tools and tests, and the ViceHook SDK it builds on. |
+| [`riptide/`](riptide) | Riptide's complete source (version 1.22.1): the menu engine, the addon interface, every feature, its data files, tools and tests, and the ViceHook SDK it builds on. |
 | [`download/`](download) | The finished `Riptide Motion.exe`. |
 | [`starter/`](starter) | The smallest working mod. Copy it and start. |
 | [`docs/`](docs) | Guides: getting started, bringing a move into the game, connecting an agent. |
