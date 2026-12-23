@@ -2,7 +2,7 @@
 
 A Windows app that shows and makes the animations of Riptide, without the game. It is one program for everything that used to be in Riptide Flight and Riptide Motion.
 
-- **Watch**: walking to sprinting, turns, crouching, jumps, vaulting, climbing, rolls, falls, fights, flying, landings, and grabbing planes, helicopters, cars and boats. Slow motion, one picture at a time, five cameras, day, sunset and night, four characters.
+- **Watch**: walking to sprinting, turns, crouching, jumps, vaulting, climbing, rolls, falls, fights, flying, landings, grabbing planes, helicopters, cars and boats, swinging and throwing them by the end, bursting through them or hammering them down, and picking people up in flight, by the shoulder or by the feet. Slow motion, one picture at a time, five cameras, day, sunset and night, four characters.
 - **Play it yourself**: a small city with things to climb on, people to fight and planes to catch. Keyboard and mouse or a controller.
 - **Make your own**: *New animation* gives you the joints as sliders and moments on a timeline. *Check it* looks for what a body can't do. *C++* gives you a header for your mod.
 - **Agents**: Claude and others can connect and do all of that too. [How](../docs/agents.md)
@@ -38,6 +38,8 @@ web/builds/3/   the animation itself, plain JavaScript without any drawing, so i
   motion.js     joints, springs, the flying body        sim.js     how he flies; also exports everything below
   walk.js       planted feet, steps, jumps, climbing    walks.js   the moves on foot in the list
   fight.js      punches and kicks                       fights.js  people and cars that get hit
+  toss.js       holding something by its end, swinging it round, throwing it   tosses.js  its moves
+  rag.js        a limp body: held, swung, let go   acts.js  things done in flight, step by step   nabs.js, blows.js  their moves
   ride.js       holding on to vehicles                  rides.js   planes.js, the vehicles
   clip.js       moves made as data, and the export      check.js   what a body can't do
   play.js       playing it yourself
@@ -49,7 +51,7 @@ tools/clip.mjs  check and export without the app
 tests/          what to run after a change
 ```
 
-The flying, fighting and riding code also exists line for line in C++ in the menu (`riptide/src/rflight.h`, `rfight.h`, `rride.h`), and tests compare the numbers of the two. The moves on foot are only in the app so far.
+The flying, fighting and riding code also exists line for line in C++ in the menu (`riptide/src/rflight.h`, `rfight.h`, `rride.h`, `rtoss.h`), and tests compare the numbers of the two. The moves on foot are only in the app so far.
 
 ### Build it
 

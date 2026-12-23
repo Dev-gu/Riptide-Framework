@@ -2,6 +2,9 @@
 import { Flyer } from './motion.js';
 import { FIGHTS, Fight } from './fights.js';
 import { Ride, RIDE_LIST } from './rides.js';
+import { Toss, TOSS_LIST } from './tosses.js';
+import { Nab, NAB_LIST } from './nabs.js';
+import { Blow, BLOW_LIST } from './blows.js';
 import { Walk, WALKS } from './walks.js';
 import { Clip, LIMITS, MEANS, limitOf, problems, bake, toCpp } from './clip.js';
 import { check } from './check.js';
@@ -9,7 +12,7 @@ import { Play } from './play.js';
 export { NAMES, Q, V } from './motion.js';
 export { SPEED } from './walk.js';
 export { STAND } from './clip.js';
-export { Fight, Ride, Walk, Clip, LIMITS, MEANS, limitOf, problems, bake, toCpp, check, Play };
+export { Fight, Ride, Toss, Nab, Blow, Walk, Clip, LIMITS, MEANS, limitOf, problems, bake, toCpp, check, Play };
 const D = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const HARD = 135; // deg/s in a hard turn
 export const BOOST = [0, 48, 80, 120, 165, 280, 447, 894]; // m/s: the last three are 1000 km/h, 1000 mph and 2000 mph
@@ -90,5 +93,5 @@ export const MOVES = [...WALKS, ...FIGHTS,
   { id: 'takeoff', name: 'Take-off', note: 'Crouch, push, launch.', steps: [[1.1, {}, 'three'], [3.4, { jump: 1 }, 'three']] },
   { id: 'light', name: 'Light landing', note: 'Every normal landing. Down slowly, one set of toes first, then the heels. Quiet: nobody notices.', air: 7, steps: [[.8, {}, 'three'], [20, { land: 1 }, 'three', 'ground'], [2.8, {}, 'three']] },
   { id: 'hero', name: 'Ground slam', note: 'Only when you fly into the ground. Fist down, hold, look up, stand.', air: 75, steps: [[1.2, { boost: 1 }, 'side'], [20, { boost: 1, pitch: -72 }, 'three', 'ground'], [3.6, {}, 'three']], b: 1 },
-  ...RIDE_LIST,
+  ...RIDE_LIST, ...TOSS_LIST, ...NAB_LIST, ...BLOW_LIST,
 ];
