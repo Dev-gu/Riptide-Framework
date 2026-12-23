@@ -1,9 +1,10 @@
 // The flight's sounds, by the same rules as in the game (flightsound.cpp): wind that grows with the speed, the roar of a
-// boost, and the take-off, whoosh and landings. The recordings are the game's too (sounds/).
+// boost, and the take-off, whoosh and landings. The recordings are the game's too (sounds/, where they come from: SOURCES.txt).
 const ramp = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-const NAMES = ['wind', 'rush', 'whoosh', 'takeoff', 'land', 'step', 'punch1', 'punch2', 'punch3', 'metal1', 'metal2', 'clap', 'glass1', 'glass2', 'blast'];
+const TAKES = { wind: 0, rush: 0, takeoff: 0, whoosh: 3, land: 3, step: 2, punch: 4, wall: 2, car: 3, crash: 2, clap: 2, glass: 3, blast: 2 }; // 0: only one
+const NAMES = Object.entries(TAKES).flatMap(([n, k]) => k ? Array.from({ length: k }, (_, i) => n + (i + 1)) : [n]);
 export class Sound {
-  constructor() { this.volume = 1; this.vol = [0, 0]; this.rate = [1, 1]; this.last = null; const go = () => this.start(); for (const e of ['pointerdown', 'keydown', 'gamepadconnected']) addEventListener(e, go); }
+  constructor() { this.volume = 1; this.vol = [0, 0]; this.rate = [1, 1]; this.last = null; this.took = {}; const go = () => this.start(); for (const e of ['pointerdown', 'keydown', 'gamepadconnected']) addEventListener(e, go); }
   async start() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     try {
@@ -12,7 +13,9 @@ export class Sound {
       this.loops = ['wind', 'rush'].map(n => { const s = c.createBufferSource(), g = c.createGain(); s.buffer = this.clips[n]; s.loop = true; g.gain.value = 0; s.connect(g).connect(this.out); s.start(); return { s, g }; });
     } catch (e) { console.warn('No sound: ' + e.message); }
   }
-  play(name, volume, rate = 1) { if (!this.loops || volume <= .01 || !this.volume) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = this.clips[name]; s.playbackRate.value = rate; if (this.playing >= 8) return; g.gain.value = Math.min(volume, 1) / (1 + .6 * this.playing); this.playing++; s.onended = () => this.playing--; this.back = 1; s.connect(g).connect(this.out); s.start(); }
+  // one of a sound's takes, never the same twice in a row
+  take(n) { const k = TAKES[n]; if (!k) return n; let i = 1 + Math.floor(Math.random() * k); if (i === this.took[n]) i = i % k + 1; this.took[n] = i; return n + i; }
+  play(name, volume, rate = 1) { if (!this.loops || volume <= .01 || !this.volume) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = this.clips[this.take(name)]; s.playbackRate.value = rate; if (this.playing >= 8) return; g.gain.value = Math.min(volume, 1) / (1 + .6 * this.playing); this.playing++; s.onended = () => this.playing--; this.back = 1; s.connect(g).connect(this.out); s.start(); }
   shot() { // no recording: a short crack of noise with a low thump under it
     if (!this.ctx || !this.volume || !this.loops) return; const c = this.ctx, t = c.currentTime; if (!this.noise) { const b = this.noise = c.createBuffer(1, c.sampleRate * .25, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / c.sampleRate * 26); }
     const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.playbackRate.value = .9 + Math.random() * .15; f.type = 'lowpass'; f.frequency.setValueAtTime(7000, t); f.frequency.exponentialRampToValueAtTime(500, t + .18); g.gain.value = .55; s.connect(f).connect(g).connect(this.out); s.start();
@@ -33,11 +36,11 @@ export class Sound {
     this.loops.forEach((l, i) => { this.vol[i] += (vol[i] - this.vol[i]) * k; this.rate[i] += (rate[i] - this.rate[i]) * k; l.g.gain.setTargetAtTime(this.vol[i] * (1 - .45 * this.back), this.ctx.currentTime, .03); l.s.playbackRate.setTargetAtTime(this.rate[i] * slow, this.ctx.currentTime, .03); });
   }
   blow(m, car) { // what it hits, never twice quite the same (strike.cpp has the same)
-    const rate = .95 + Math.random() * .1, any = n => 1 + Math.floor(Math.random() * n);
-    if (m === 'smash') this.play('land', 1, rate + .02); else if (m === 'clap') this.play('clap', 1); else if (car) this.play('metal' + any(2), .95, rate); else this.play('punch' + any(3), 1, rate);
+    const rate = .95 + Math.random() * .1;
+    if (m === 'smash') this.play('land', 1, rate + .02); else if (m === 'clap') this.play('clap', 1); else if (car) this.play('car', .95, rate); else this.play('punch', 1, rate);
   }
   ride(e, r) { // on a plane
-    const rate = .95 + Math.random() * .1; if (e === 'lock') this.play('whoosh', 1, .95); else if (e === 'caught') this.play('metal1', .8, .8); else if (e === 'hit') { this.play('metal' + (1 + r.hits % 2), .8, rate); this.play('glass' + (1 + r.hits % 2), .9, rate); } else if (e === 'blast') this.play('blast', 1, 1); else if (e === 'crash') { this.play('blast', 1, .8); this.play('land', 1, .8); } else if (e === 'off') this.play('whoosh', .8, 1.1);
+    const rate = .95 + Math.random() * .1; if (e === 'lock') this.play('whoosh', 1, .95); else if (e === 'caught') this.play('car', .8, .8); else if (e === 'hit') { this.play('car', .8, rate); this.play('glass', .9, rate); } else if (e === 'blast') this.play('blast', 1, 1); else if (e === 'crash') { this.play('crash', 1); this.play('blast', .8, .8); } else if (e === 'off') this.play('whoosh', .8, 1.1);
   }
   hit(sim) { const k = Math.min(1, sim.impact / 34); if (sim.push) this.play('takeoff', .6); else if (sim.slam ?? sim.impact > 16) this.play('land', .55 + .45 * k, 1.12 - .15 * k); else this.play('step', .1 + .5 * k); }
 }

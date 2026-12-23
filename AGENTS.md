@@ -9,6 +9,7 @@ This is the Riptide Framework: what is needed to make GTA VI mods (game build 1.
 - `riptide/`: a snapshot of the Riptide menu's source. Don't edit it: `tools/sync_riptide.sh` replaces the folder. `riptide/docs/DEVELOPING.md` explains the files, `riptide/docs/ADDONS.md` the addon interface.
 - `starter/`: the smallest mod. Copy it for a new one.
 - `motion/`: the Riptide Motion app. `motion/README.md` explains its code, `motion/docs/clips.md` how a move is written.
+- `download/`: the built app. After a change to `motion/`, build it and copy it here.
 - `docs/motion-in-game.md`: how a pose gets onto a character in the game.
 
 ## Making an animation

@@ -24,4 +24,4 @@ Full licence texts are in [motion/program/licences.txt](motion/program/licences.
 - **Outfit** typeface, SIL Open Font License 1.1.
 - **go-webview2** and the Go packages it uses, MIT and BSD: the window.
 
-The sounds are made by Riptide's own scripts. The city, cars, planes and moves are Riptide's own.
+The sounds are mixed from CC0 recordings, listed with their makers in [motion/web/sounds/SOURCES.txt](motion/web/sounds/SOURCES.txt). The city, cars, planes and moves are Riptide's own.

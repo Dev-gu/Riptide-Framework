@@ -2,12 +2,15 @@
 
 Everything behind [Riptide](https://github.com/Dev-gu/Riptide), the all-in-one story-mode mod menu for GTA VI on PC, in one place for people who want to make mods, and for their AI agents.
 
+![Riptide Motion, vaulting a wall](docs/riptide-motion.jpg)
+
 | Folder | What is in it |
 | --- | --- |
 | [`motion/`](motion) | **Riptide Motion**, the desktop app where the animations are made. Walk, run, climb, fight and fly in a small city, make your own moves, export them for a mod. Agents can connect to it and work in it. |
 | [`natives/`](natives) | The game's native functions: all 6,829 known ones, and the 575 Riptide calls, with notes and a working example of each. |
 | [`research/`](research) | What was found out about how the game works: skeletons and animation, flight, effects, garages, weapons, wardrobe, weather and more. |
 | [`riptide/`](riptide) | Riptide's complete source (version 1.21.2): the menu engine, the addon interface, every feature, its data files, tools and tests, and the ViceHook SDK it builds on. |
+| [`download/`](download) | The finished `Riptide Motion.exe`. |
 | [`starter/`](starter) | The smallest working mod. Copy it and start. |
 | [`docs/`](docs) | Guides: getting started, bringing a move into the game, connecting an agent. |
 
@@ -15,7 +18,7 @@ Everything is for game build **1.0.2.1** and story mode only.
 
 ## I want to...
 
-- **Play with the animations.** Download `Riptide Motion.exe` from [Releases](../../releases) and open it. Windows 10 or 11, nothing to install. [How it works](motion/README.md)
+- **Play with the animations.** [Download Riptide Motion.exe](https://github.com/Dev-gu/Riptide-Framework/raw/main/download/Riptide%20Motion.exe) and open it. Windows 10 or 11, nothing to install. [How it works](motion/README.md)
 - **Make my first mod.** [Getting started](docs/getting-started.md), then the [starter mod](starter).
 - **Add a page to Riptide's menu.** [The addon guide](riptide/docs/ADDONS.md) and [its examples](riptide/examples).
 - **Find the function that does something.** `python3 natives/find.py vehicle door`, or read [the list Riptide uses](natives/RIPTIDE.md).

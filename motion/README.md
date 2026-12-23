@@ -11,7 +11,7 @@ Nothing here is a video or a recorded loop. Every move is worked out as it plays
 
 ## Get it
 
-Download `Riptide Motion.exe` from [Releases](../../../releases). Windows 10 or 11 with the WebView2 runtime, which Windows 11 and most Windows 10 PCs already have. It makes a folder `Riptide Motion Files` beside itself for your notes and moves. Windows may warn about a program it hasn't seen before, because the exe isn't signed. You can build it yourself instead.
+[Download Riptide Motion.exe](https://github.com/Dev-gu/Riptide-Framework/raw/main/download/Riptide%20Motion.exe). Windows 10 or 11 with the WebView2 runtime, which Windows 11 and most Windows 10 PCs already have. It makes a folder `Riptide Motion Files` beside itself for your notes and moves. Windows may warn about a program it hasn't seen before, because the exe isn't signed. You can build it yourself instead.
 
 ## Playing
 
