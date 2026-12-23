@@ -13,6 +13,7 @@ Code: `rfly.cpp` (flying), `planeride.cpp` (grabbing and riding), `strike.cpp` a
 - What he rides has to be carried by the mod: frozen, and placed every frame together with him. A vehicle that moves by itself is a frame behind, and attaching him to it shakes too.
 - `EXPLODE_VEHICLE` leaves a carried vehicle whole and burning, so he can stay on it.
 - To let a wreck fall by the game's own physics, unfreeze it and give it its speed and turning back once. After that it can't be predicted: a guess was off by up to 1.7 metres in tests, so read where it is instead.
+- Holding on to a falling wreck without shaking (1.22.0): an invisible copy of it falls by the game's physics, and the wreck you see is carried, frozen, at the place read from that copy. He and the wreck then move by the same numbers.
 - The speed to give back is the one you moved it with. The game thinks a frozen vehicle stands still.
 
 ## Finding where to hold on
