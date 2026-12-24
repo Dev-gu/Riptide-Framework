@@ -1,8 +1,8 @@
 # The natives Riptide calls
 
-582 native functions, taken from the source by `natives/extract.py`. Notes are the comments that stand beside the call. The file is where to look for a working example; the same list for programs is `riptide.json`.
+587 native functions, taken from the source by `natives/extract.py`. Notes are the comments that stand beside the call. The file is where to look for a working example; the same list for programs is `riptide.json`.
 
-[ATTRIBUTE](#attribute) 2 · [AUDIO](#audio) 5 · [CAM](#cam) 24 · [CLOCK](#clock) 9 · [COLLECTABLE](#collectable) 4 · [DLC](#dlc) 1 · [ENTITY](#entity) 79 · [FIRE](#fire) 9 · [GRAPHICS](#graphics) 19 · [HUD](#hud) 9 · [INTERIOR](#interior) 4 · [INVENTORY](#inventory) 8 · [ITEMSET](#itemset) 6 · [LAW](#law) 1 · [MAP](#map) 11 · [MISC](#misc) 26 · [OBJECT](#object) 3 · [PAD](#pad) 6 · [PATHFIND](#pathfind) 5 · [PED](#ped) 114 · [PERSCHAR](#perschar) 13 · [PHYSICS](#physics) 3 · [PLAYER](#player) 38 · [SHAPETEST](#shapetest) 2 · [STATS](#stats) 3 · [STREAMING](#streaming) 13 · [TASK](#task) 42 · [VEHICLE](#vehicle) 53 · [WATER](#water) 1 · [WEAPON](#weapon) 26 · [_UNNAMED](#_unnamed) 37 · [Not in the database](#not-in-the-database) 6
+[ATTRIBUTE](#attribute) 2 · [AUDIO](#audio) 5 · [CAM](#cam) 24 · [CLOCK](#clock) 9 · [COLLECTABLE](#collectable) 4 · [DLC](#dlc) 1 · [ENTITY](#entity) 79 · [FIRE](#fire) 9 · [GRAPHICS](#graphics) 21 · [HUD](#hud) 9 · [INTERIOR](#interior) 4 · [INVENTORY](#inventory) 8 · [ITEMSET](#itemset) 6 · [LAW](#law) 1 · [MAP](#map) 11 · [MISC](#misc) 26 · [OBJECT](#object) 3 · [PAD](#pad) 6 · [PATHFIND](#pathfind) 5 · [PED](#ped) 114 · [PERSCHAR](#perschar) 13 · [PHYSICS](#physics) 3 · [PLAYER](#player) 38 · [SHAPETEST](#shapetest) 2 · [STATS](#stats) 3 · [STREAMING](#streaming) 14 · [TASK](#task) 42 · [VEHICLE](#vehicle) 55 · [WATER](#water) 1 · [WEAPON](#weapon) 26 · [_UNNAMED](#_unnamed) 37 · [Not in the database](#not-in-the-database) 6
 
 ## ATTRIBUTE
 
@@ -28,7 +28,7 @@
 | `ATTACH_CAM_TO_ENTITY` | `0x904F5A6D023F2080` | int p0, Entity p1, Vector3 p2, BOOL p3 | void |  | [src/lab_hull.cpp:52](../riptide/src/lab_hull.cpp#L52) |
 | `CREATE_CAMERA` | `0x15B993B9A8320786` | Hash p0, BOOL p1 | int |  | [src/freecam.cpp:83](../riptide/src/freecam.cpp#L83) and 7 more |
 | `DESTROY_CAM` | `0x2802AEBAB1981F49` | int p0, BOOL p1 | void |  | [src/freecam.cpp:74](../riptide/src/freecam.cpp#L74) and 6 more |
-| `GET_CAM_COORD` | `0xD560FCBB94ED0EE3` | int p0 | Vector3 |  | [src/rfly.cpp:737](../riptide/src/rfly.cpp#L737) |
+| `GET_CAM_COORD` | `0xD560FCBB94ED0EE3` | int p0 | Vector3 |  | [src/rfly.cpp:801](../riptide/src/rfly.cpp#L801) |
 | `GET_FINAL_RENDERED_CAM_COORD` | `0x13D4BE90ACAD1FDA` |  | Vector3 |  | [src/bookmarks.cpp:51](../riptide/src/bookmarks.cpp#L51) and 12 more |
 | `GET_FINAL_RENDERED_CAM_FOV` | `0xE1AF7095FB508868` |  | float |  | [src/camfov.cpp:239](../riptide/src/camfov.cpp#L239) and 3 more |
 | `GET_FINAL_RENDERED_CAM_ROT` | `0x7A22D9359FD97A42` | int p0 | Vector3 |  | [src/bookmarks.cpp:52](../riptide/src/bookmarks.cpp#L52) and 10 more |
@@ -39,7 +39,7 @@
 | `IS_CAM_RENDERING` | `0x3AC92C60BBEA0759` | int p0 | BOOL |  | [src/freecam.cpp:363](../riptide/src/freecam.cpp#L363) and 2 more |
 | `IS_FIRST_PERSON_CAMERA_ACTIVE` | `0xE391F2AC5DB3E2CB` | BOOL p0, BOOL p1, BOOL p2 | BOOL |  | [src/camfov.cpp:193](../riptide/src/camfov.cpp#L193) |
 | `IS_GAMEPLAY_CAM_RENDERING` | `0xB7CB1BED799F158E` |  | BOOL |  | [src/drivetrain.cpp:512](../riptide/src/drivetrain.cpp#L512) and 1 more |
-| `IS_SCREEN_FADED_OUT` | `0x20D007B80AB8D37F` |  | BOOL |  | [src/drivetrain.cpp:382](../riptide/src/drivetrain.cpp#L382) and 9 more |
+| `IS_SCREEN_FADED_OUT` | `0x20D007B80AB8D37F` |  | BOOL |  | [src/drivetrain.cpp:382](../riptide/src/drivetrain.cpp#L382) and 10 more |
 | `IS_SCREEN_FADING_IN` | `0x005D10DBF313339C` |  | BOOL |  | [src/drivetrain.cpp:762](../riptide/src/drivetrain.cpp#L762) |
 | `IS_SCREEN_FADING_OUT` | `0x184772FFFD0C6410` |  | BOOL |  | [src/drivetrain.cpp:762](../riptide/src/drivetrain.cpp#L762) |
 | `POINT_CAM_AT_ENTITY` | `0xF8B2C59E03D79819` | int p0, Entity p1, Vector3 p2, BOOL p3 | void |  | [src/lab_hull.cpp:53](../riptide/src/lab_hull.cpp#L53) |
@@ -101,7 +101,7 @@
 | `GET_ENTITY_FORWARD_VECTOR` | `0xA44F6468DBED263F` | Entity p0 | Vector3 |  | [src/drivepilot.cpp:504](../riptide/src/drivepilot.cpp#L504) and 7 more |
 | `GET_ENTITY_HEADING` | `0x91D0AAF83DCF226A` | Entity p0 | float |  | [src/game.cpp:132](../riptide/src/game.cpp#L132) and 1 more |
 | `GET_ENTITY_HEALTH` | `0x158C3F087DC97878` | Entity p0 | int |  | [src/asplayer.cpp:79](../riptide/src/asplayer.cpp#L79) and 15 more |
-| `GET_ENTITY_HEIGHT_ABOVE_GROUND` | `0x5F709C16F2C4A451` | Entity p0, BOOL p1 | float | too low to slam | [src/autodrive.cpp:388](../riptide/src/autodrive.cpp#L388) and 6 more |
+| `GET_ENTITY_HEIGHT_ABOVE_GROUND` | `0x5F709C16F2C4A451` | Entity p0, BOOL p1 | float | too low to slam | [src/autodrive.cpp:388](../riptide/src/autodrive.cpp#L388) and 7 more |
 | `GET_ENTITY_MAX_HEALTH` | `0x92E8F3C3EA28A89F` | Entity p0, BOOL p1 | int |  | [src/asplayer.cpp:56](../riptide/src/asplayer.cpp#L56) and 8 more |
 | `GET_ENTITY_MODEL` | `0x6DEF2C9A2589560C` | Entity p0 | Hash | GET_ENTITY_MODEL | [src/game.cpp:18](../riptide/src/game.cpp#L18) and 4 more |
 | `GET_ENTITY_POPULATION_TYPE` | `0x492847A4521D779D` | Entity p0 | Hash |  | [src/game.cpp:891](../riptide/src/game.cpp#L891) and 1 more |
@@ -110,7 +110,7 @@
 | `GET_ENTITY_ROTATION_VELOCITY` | `0x9749C5EA51F1FB46` | Vector3 p0 | Vector3 | kTurnSpeed, kTurn; GET_ENTITY_ROTATION_VELOCITY | [src/drivepilot.cpp:26](../riptide/src/drivepilot.cpp#L26) and 1 more |
 | `GET_ENTITY_SPEED` | `0x5ACC207E04945AEF` | Entity p0 | float | not while you're driving | [src/autodrive.cpp:375](../riptide/src/autodrive.cpp#L375) and 16 more |
 | `GET_ENTITY_SPEED_VECTOR` | `0x95BE623A0D24F67E` | Vector3 p0, BOOL p1 | Vector3 | kSpeedVector, kSpeed; GET_ENTITY_SPEED_VECTOR; GET_ENTITY_SPEED_VECTOR, world space (the SDK types its first argument wrong) | [src/animals.cpp:143](../riptide/src/animals.cpp#L143) and 10 more |
-| `GET_ENTITY_TYPE` | `0x5B994B1F68096953` | Entity p0 | Hash |  | [src/planeride.cpp:516](../riptide/src/planeride.cpp#L516) |
+| `GET_ENTITY_TYPE` | `0x5B994B1F68096953` | Entity p0 | Hash |  | [src/planeride.cpp:536](../riptide/src/planeride.cpp#L536) |
 | `GET_ENTITY_UPRIGHT_VALUE` | `0xAE9F3C41A9C67419` | Entity p0 | float |  | [src/vehicles.cpp:173](../riptide/src/vehicles.cpp#L173) |
 | `GET_IS_ANIMAL` | `0x0BAB99D665EFF0E3` | Entity p0 | BOOL |  | [src/animals.cpp:97](../riptide/src/animals.cpp#L97) |
 | `GET_OFFSET_FROM_ENTITY_GIVEN_WORLD_COORDS` | `0xD3651963B68394E5` | Entity p0, Vector3 p1 | Vector3 |  | [src/drivetrain_tuning.h:176](../riptide/src/drivetrain_tuning.h#L176) and 6 more |
@@ -120,7 +120,7 @@
 | `HAS_ENTITY_BEEN_DAMAGED_BY_ANY_PED` | `0xD2AD278166CB163B` | Entity p0 | BOOL |  | [src/engine_vicehook.cpp:298](../riptide/src/engine_vicehook.cpp#L298) and 1 more |
 | `HAS_ENTITY_BEEN_DAMAGED_BY_ENTITY` | `0xEEBC537984918413` | Entity p0, Entity p1, BOOL p2, BOOL p3 | BOOL |  | [src/engine_vicehook.cpp:299](../riptide/src/engine_vicehook.cpp#L299) and 2 more |
 | `HAS_ENTITY_CLEAR_LOS_TO_ENTITY` | `0xD2DC5E5303200848` | Entity p0, Entity p1, BOOL p2, BOOL p3 | BOOL |  | [src/lab.cpp:771](../riptide/src/lab.cpp#L771) |
-| `HAS_ENTITY_COLLIDED_WITH_ANYTHING` | `0x38B06F0020E78AE1` | Entity p0 | BOOL |  | [src/planeride.cpp:660](../riptide/src/planeride.cpp#L660) |
+| `HAS_ENTITY_COLLIDED_WITH_ANYTHING` | `0x38B06F0020E78AE1` | Entity p0 | BOOL |  | [src/planeride.cpp:690](../riptide/src/planeride.cpp#L690) |
 | `IS_ENTITY_AN_OBJECT` | `0x5C8A0210F5D85AB9` | Entity p0 | BOOL |  | [src/hitbox.cpp:354](../riptide/src/hitbox.cpp#L354) and 4 more |
 | `IS_ENTITY_ATTACHED` | `0x40A63F48119529C5` | Entity p0 | BOOL |  | [src/hulk.cpp:286](../riptide/src/hulk.cpp#L286) and 2 more |
 | `IS_ENTITY_ATTACHED_TO_ENTITY` | `0x6B68FAC1EAB5C3AD` | Entity p0, Entity p1 | BOOL |  | [src/hulk.cpp:700](../riptide/src/hulk.cpp#L700) and 2 more |
@@ -169,7 +169,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `ADD_EXPLOSION` | `0x6256DACF8290A709` | Vector3 p0, int p1, float p2, BOOL p3, BOOL p4, float p5 | void | the bang (no damage) | [src/fun.cpp:59](../riptide/src/fun.cpp#L59) and 8 more |
 | `ADD_EXPLOSION_WITH_USER_VFX` | `0xC5985661AC45DA60` | Vector3 p0, int p1, Hash p2, float p3, BOOL p4, BOOL p5, float p6 | void |  | [src/lab.cpp:2310](../riptide/src/lab.cpp#L2310) |
-| `ADD_OWNED_EXPLOSION` | `0x9B2B2FE927B56E85` | Entity p0, Vector3 p1, int p2, float p3, BOOL p4, BOOL p5, float p6 | void |  | [src/hero.cpp:988](../riptide/src/hero.cpp#L988) |
+| `ADD_OWNED_EXPLOSION` | `0x9B2B2FE927B56E85` | Entity p0, Vector3 p1, int p2, float p3, BOOL p4, BOOL p5, float p6 | void |  | [src/hero.cpp:991](../riptide/src/hero.cpp#L991) |
 | `GET_NUMBER_OF_FIRES_IN_RANGE` | `0x0519E1F7069E8439` | Vector3 p0, float p1 | int |  | [src/sh_powers.cpp:1575](../riptide/src/sh_powers.cpp#L1575) |
 | `IS_ENTITY_ON_FIRE` | `0x31DA83C1E4283C8E` | Entity p0 | BOOL |  | [src/lab_hull.cpp:75](../riptide/src/lab_hull.cpp#L75) and 2 more |
 | `START_ENTITY_FIRE` | `0x5BB297DD3B238BE7` | Entity p0, float p1, int p2, int p3 | void |  | [src/fun.cpp:274](../riptide/src/fun.cpp#L274) and 4 more |
@@ -181,22 +181,24 @@
 
 | Native | Hash | Takes | Gives | Notes | Example |
 | --- | --- | --- | --- | --- | --- |
-| `ADD_PETROL_TRAIL_DECAL_INFO` | `0x2FC2D1758CCAB049` | Vector3 p0, float p1 | void |  | [src/flightfx.cpp:195](../riptide/src/flightfx.cpp#L195) and 1 more |
+| `ADD_PETROL_TRAIL_DECAL_INFO` | `0x2FC2D1758CCAB049` | Vector3 p0, float p1 | void |  | [src/flightfx.cpp:230](../riptide/src/flightfx.cpp#L230) and 1 more |
 | `CLEAR_TIMECYCLE_MODIFIER` | `0x29CB6E04F1C0B50D` |  | void |  | [src/lab.cpp:848](../riptide/src/lab.cpp#L848) and 1 more |
 | `DOES_PARTICLE_FX_LOOPED_EXIST` | `0x9E1770D5622A500A` | int p0 | BOOL |  | [src/lab_hull.cpp:309](../riptide/src/lab_hull.cpp#L309) and 1 more |
 | `DRAW_LIGHT_WITH_RANGE` | `0xF206D80B2D261FB3` | Vector3 p0, int p1, int p2, int p3, float p4, float p5 | void | ~100 is dim, 1000 floods | [src/fun.cpp:546](../riptide/src/fun.cpp#L546) and 3 more |
-| `END_PETROL_TRAIL_DECALS` | `0x6CC0C4A9F1ED9551` |  | void |  | [src/flightfx.cpp:195](../riptide/src/flightfx.cpp#L195) and 1 more |
+| `END_PETROL_TRAIL_DECALS` | `0x6CC0C4A9F1ED9551` |  | void |  | [src/flightfx.cpp:230](../riptide/src/flightfx.cpp#L230) and 1 more |
 | `GET_SCREEN_COORD_FROM_WORLD_COORD` | `0x3374F13934AF2850` | Vector3 p0, Any p1, Any p2 | BOOL |  | [src/game.cpp:28](../riptide/src/game.cpp#L28) and 2 more |
 | `GET_TIMECYCLE_MODIFIER_INDEX` | `0x6C1D4C2C58FAC6BD` |  | int |  | [src/lab.cpp:846](../riptide/src/lab.cpp#L846) and 1 more |
-| `REMOVE_DECAL` | `0xD14F4477B658DFAA` | int p0 | void |  | [src/flightfx.cpp:257](../riptide/src/flightfx.cpp#L257) and 1 more |
-| `REMOVE_DECALS_IN_RANGE` | `0xFD6FD4BF7921A605` | Vector3 p0, float p1 | void |  | [src/flightfx.cpp:259](../riptide/src/flightfx.cpp#L259) and 2 more |
-| `REMOVE_PARTICLE_FX` | `0x863676D6BA6A670A` | int p0, BOOL p1 | void |  | [src/flightfx.cpp:399](../riptide/src/flightfx.cpp#L399) and 3 more |
+| `REMOVE_DECAL` | `0xD14F4477B658DFAA` | int p0 | void |  | [src/flightfx.cpp:292](../riptide/src/flightfx.cpp#L292) and 1 more |
+| `REMOVE_DECALS_IN_RANGE` | `0xFD6FD4BF7921A605` | Vector3 p0, float p1 | void |  | [src/flightfx.cpp:294](../riptide/src/flightfx.cpp#L294) and 2 more |
+| `REMOVE_PARTICLE_FX` | `0x863676D6BA6A670A` | int p0, BOOL p1 | void |  | [src/flightfx.cpp:433](../riptide/src/flightfx.cpp#L433) and 3 more |
+| `SET_PARTICLE_FX_LOOPED_EVOLUTION` | `0x4F05327FC98B0C76` | int p0, int p1, float p2, BOOL p3 | void |  | [src/flightfx.cpp:152](../riptide/src/flightfx.cpp#L152) |
 | `SET_PARTICLE_FX_LOOPED_OFFSETS` | `0x36B017C42C5B56A0` | int p0, Vector3 p1, Vector3 p2 | void |  | [src/flightfx.cpp:129](../riptide/src/flightfx.cpp#L129) and 4 more |
+| `SET_PARTICLE_FX_LOOPED_SCALE` | `0x672F6C48E561E3F2` | int p0, float p1 | void |  | [src/flightfx.cpp:175](../riptide/src/flightfx.cpp#L175) |
 | `SET_PARTICLE_FX_NON_LOOPED_ALPHA` | `0x58FD9315175CA6C7` | float p0 | void |  | [src/flightfx.cpp:81](../riptide/src/flightfx.cpp#L81) |
 | `SET_PARTICLE_FX_NON_LOOPED_COLOUR` | `0x9A885CA49F47A412` | float p0, float p1, float p2 | void |  | [src/flightfx.cpp:80](../riptide/src/flightfx.cpp#L80) |
 | `SET_TIMECYCLE_MODIFIER_STRENGTH` | `0x3AB3C0C80248B363` | float p0 | void |  | [src/weather.cpp:124](../riptide/src/weather.cpp#L124) |
 | `SET_TRANSITION_TIMECYCLE_MODIFIER` | `0x0B7E27F3006D85F6` | int p0, float p1 | void | kTcTransition; SET_TRANSITION_TIMECYCLE_MODIFIER(hash, seconds) | [src/lab.cpp:844](../riptide/src/lab.cpp#L844) and 1 more |
-| `START_PETROL_TRAIL_DECALS` | `0xAFB0FFCEB90DB929` | int p0, float p1 | void |  | [src/flightfx.cpp:195](../riptide/src/flightfx.cpp#L195) and 1 more |
+| `START_PETROL_TRAIL_DECALS` | `0xAFB0FFCEB90DB929` | int p0, float p1 | void |  | [src/flightfx.cpp:230](../riptide/src/flightfx.cpp#L230) and 1 more |
 | `STOP_PARTICLE_FX_LOOPED` | `0xF774ECC4DD68F0C5` | int p0, BOOL p1 | void |  | [src/flightfx.cpp:53](../riptide/src/flightfx.cpp#L53) and 3 more |
 | `USE_PARTICLE_FX_ASSET` | `0x3DCB22ED5EF24F80` | int p0 | void |  | [src/drivetrain_tuning.h:212](../riptide/src/drivetrain_tuning.h#L212) and 4 more |
 | `_ADD_BLOOD_POOLS_FOR_PED` | `0x0C1416C020317316` | Entity p0 | void |  | [src/sh_powers.cpp:1008](../riptide/src/sh_powers.cpp#L1008) |
@@ -317,14 +319,14 @@
 | `GET_CONTROL_NORMAL` | `0xACD84A9C13C36472` | int p0, Hash p1 | float |  | [src/drivetrain.cpp:177](../riptide/src/drivetrain.cpp#L177) |
 | `GET_CONTROL_UNBOUND_NORMAL` | `0x13ADF63AA47B2F63` | int p0, Hash p1 | float |  | [src/drivetrain.cpp:186](../riptide/src/drivetrain.cpp#L186) |
 | `IS_CONTROL_PRESSED` | `0x6A8DA5B50C5DE432` | int p0, Hash p1 | BOOL | joaat("INPUT_ATTACK") | [src/drivetrain.cpp:760](../riptide/src/drivetrain.cpp#L760) and 2 more |
-| `SET_CONTROL_SHAKE` | `0xECA72F2AB74C7793` | int p0, int p1, int p2 | void |  | [src/planeride.cpp:581](../riptide/src/planeride.cpp#L581) and 2 more |
+| `SET_CONTROL_SHAKE` | `0xECA72F2AB74C7793` | int p0, int p1, int p2 | void |  | [src/planeride.cpp:611](../riptide/src/planeride.cpp#L611) and 2 more |
 | `SET_CONTROL_VALUE_NEXT_FRAME` | `0x045C4FA1175DA798` | int p0, Hash p1, float p2 | BOOL |  | [src/hulk.cpp:681](../riptide/src/hulk.cpp#L681) |
 
 ## PATHFIND
 
 | Native | Hash | Takes | Gives | Notes | Example |
 | --- | --- | --- | --- | --- | --- |
-| `GET_APPROX_FLOOR_FOR_POINT` | `0xB0D1AE7ACC9AEE5C` | float p0, float p1 | float |  | [src/game.cpp:1492](../riptide/src/game.cpp#L1492) |
+| `GET_APPROX_FLOOR_FOR_POINT` | `0xB0D1AE7ACC9AEE5C` | float p0, float p1 | float |  | [src/game.cpp:1492](../riptide/src/game.cpp#L1492) and 1 more |
 | `GET_APPROX_HEIGHT_FOR_POINT` | `0x12754704D63DB404` | float p0, float p1 | float |  | [src/game.cpp:1491](../riptide/src/game.cpp#L1491) |
 | `GET_CLOSEST_ROAD` | `0x5A8F016DECD0AD44` | Vector3 p0, float p1, BOOL p2, Any p3, Any p4, Any p5, Entity p6, BOOL p7 | BOOL | kClosestRoad | [src/drivesense.cpp:16](../riptide/src/drivesense.cpp#L16) |
 | `GET_CLOSEST_VEHICLE_NODE_WITH_HEADING` | `0x34DBCCABDC3002B3` | Vector3 p0, Any p1, Any p2, int p3, float p4, BOOL p5 | BOOL | kClosestNode, kVehicleNode | [src/autodrive.cpp:62](../riptide/src/autodrive.cpp#L62) and 3 more |
@@ -447,7 +449,7 @@
 | `_SET_PED_BRAWLING_STYLE` | `0xD7732A927457C33B` | Entity p0, Hash p1 | void | an animal keeps its own (Animal Controls) | [src/asplayer.cpp:97](../riptide/src/asplayer.cpp#L97) |
 | `_SET_PED_HEALTH_CONFIG` | `0xFC4BC5C80947D031` | Entity p0, Hash p1 | void |  | [src/asplayer.cpp:100](../riptide/src/asplayer.cpp#L100) |
 | `_SET_PED_INTERACTION_PERSONALITY` | `0xF8EFA055DB37D109` | Entity p0, Hash p1 | void |  | [src/asplayer.cpp:94](../riptide/src/asplayer.cpp#L94) |
-| `_SET_PED_RAGDOLL_BONE_SCALE` | `0x703C39E53E856B33` | Entity p0, int p1, Vector3 p2 | void |  | [src/hero.cpp:989](../riptide/src/hero.cpp#L989) |
+| `_SET_PED_RAGDOLL_BONE_SCALE` | `0x703C39E53E856B33` | Entity p0, int p1, Vector3 p2 | void |  | [src/hero.cpp:992](../riptide/src/hero.cpp#L992) |
 
 ## PERSCHAR
 
@@ -537,17 +539,18 @@
 
 | Native | Hash | Takes | Gives | Notes | Example |
 | --- | --- | --- | --- | --- | --- |
-| `CLEAR_FOCUS` | `0x1B6C104179335083` |  | void |  | [src/freecam.cpp:133](../riptide/src/freecam.cpp#L133) and 2 more |
+| `CLEAR_FOCUS` | `0x1B6C104179335083` |  | void |  | [src/freecam.cpp:133](../riptide/src/freecam.cpp#L133) and 3 more |
 | `HAS_MODEL_LOADED` | `0x622A2E49ED7C4747` | Hash p0 | BOOL |  | [src/game.cpp:24](../riptide/src/game.cpp#L24) |
 | `HAS_NAMED_PTFX_ASSET_LOADED` | `0x6EC70A299A448D0D` | Hash p0 | BOOL |  | [src/drivetrain_tuning.h:191](../riptide/src/drivetrain_tuning.h#L191) and 3 more |
 | `IS_MODEL_A_PED` | `0x292E82253C0F6216` | Hash p0 | BOOL |  | [src/game.cpp:19](../riptide/src/game.cpp#L19) and 1 more |
 | `IS_MODEL_A_VEHICLE` | `0xD21824F5CAB09D98` | Hash p0 | BOOL |  | [src/game.cpp:20](../riptide/src/game.cpp#L20) and 1 more |
 | `IS_MODEL_VALID` | `0xF848F103C6D37271` | Hash p0 | BOOL |  | [src/game.cpp:21](../riptide/src/game.cpp#L21) |
-| `IS_PLAYER_SWITCH_IN_PROGRESS` | `0xAD6886E212DF34E0` |  | BOOL |  | [src/drivetrain.cpp:382](../riptide/src/drivetrain.cpp#L382) and 8 more |
+| `IS_PLAYER_SWITCH_IN_PROGRESS` | `0xAD6886E212DF34E0` |  | BOOL |  | [src/drivetrain.cpp:382](../riptide/src/drivetrain.cpp#L382) and 9 more |
 | `REQUEST_ADDITIONAL_COLLISION_AT_COORD` | `0xAF2E76B07C5728E9` | Vector3 p0 | void |  | [src/game.cpp:1504](../riptide/src/game.cpp#L1504) |
 | `REQUEST_COLLISION_AT_COORD` | `0x9D5FCC36F5C8DF0E` | Vector3 p0 | void |  | [src/game.cpp:1503](../riptide/src/game.cpp#L1503) and 2 more |
 | `REQUEST_MODEL` | `0x9DB903CF05D701C5` | Hash p0, BOOL p1 | void |  | [src/game.cpp:23](../riptide/src/game.cpp#L23) |
 | `REQUEST_NAMED_PTFX_ASSET` | `0x43F2B1700D4DCAC4` | Hash p0 | void |  | [src/drivetrain_tuning.h:193](../riptide/src/drivetrain_tuning.h#L193) and 3 more |
+| `SET_FOCUS_ENTITY` | `0x70B42CF66AA5122A` | Entity p0 | void |  | [src/planeride.cpp:1396](../riptide/src/planeride.cpp#L1396) |
 | `SET_FOCUS_POS_AND_VEL` | `0x99BABF1DDA091077` | Vector3 p0, Vector3 p1 | void | stream the world around the camera | [src/freecam.cpp:360](../riptide/src/freecam.cpp#L360) and 2 more |
 | `SET_MODEL_AS_NO_LONGER_NEEDED` | `0xD742B065B5269106` | Hash p0 | void |  | [src/game.cpp:25](../riptide/src/game.cpp#L25) |
 
@@ -622,7 +625,9 @@
 | `MODIFY_VEHICLE_TOP_SPEED` | `0x8B353295CA526C73` | Entity p0, float p1 | void |  | [src/settings.cpp:31](../riptide/src/settings.cpp#L31) and 1 more |
 | `REMOVE_VEHICLE_WINDOW` | `0xEA0D220E8BA0EA5D` | Entity p0, int p1 | void |  | [src/hero.cpp:187](../riptide/src/hero.cpp#L187) and 3 more |
 | `SET_AMBIENT_VEHICLE_RANGE_MULTIPLIER_THIS_FRAME` | `0xFA3FF61B2CBDA50C` | float p0 | void |  | [src/world.cpp:58](../riptide/src/world.cpp#L58) |
-| `SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE` | `0x5DFFE3EBA86A0418` | Entity p0, BOOL p1 | void |  | [src/sh_powers.cpp:1068](../riptide/src/sh_powers.cpp#L1068) |
+| `SET_DISABLE_VEHICLE_ENGINE_FIRES` | `0xD4F946A12EB911A0` | Entity p0, BOOL p1 | void |  | [src/planeride.cpp:506](../riptide/src/planeride.cpp#L506) |
+| `SET_DISABLE_VEHICLE_PETROL_TANK_DAMAGE` | `0x5DFFE3EBA86A0418` | Entity p0, BOOL p1 | void |  | [src/planeride.cpp:506](../riptide/src/planeride.cpp#L506) and 1 more |
+| `SET_DISABLE_VEHICLE_PETROL_TANK_FIRES` | `0xE64FB50048F67954` | Entity p0, BOOL p1 | void |  | [src/planeride.cpp:506](../riptide/src/planeride.cpp#L506) |
 | `SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME` | `0xC729E2B501205689` | float p0 | void |  | [src/world.cpp:519](../riptide/src/world.cpp#L519) |
 | `SET_RANDOM_BOATS` | `0xB1C924780BB2BB92` | BOOL p0 | void |  | [src/world.cpp:61](../riptide/src/world.cpp#L61) |
 | `SET_RANDOM_TRAINS` | `0x817D5675EEA93911` | BOOL p0 | void |  | [src/world.cpp:60](../riptide/src/world.cpp#L60) |
@@ -660,7 +665,7 @@
 
 | Native | Hash | Takes | Gives | Notes | Example |
 | --- | --- | --- | --- | --- | --- |
-| `GET_WATER_HEIGHT_NO_WAVES` | `0x5D9D3FC0230C96F5` | Vector3 p0, Any p1 | BOOL |  | [src/planeride.cpp:348](../riptide/src/planeride.cpp#L348) and 2 more |
+| `GET_WATER_HEIGHT_NO_WAVES` | `0x5D9D3FC0230C96F5` | Vector3 p0, Any p1 | BOOL |  | [src/planeride.cpp:361](../riptide/src/planeride.cpp#L361) and 2 more |
 
 ## WEAPON
 
@@ -729,7 +734,7 @@
 |  | `0xCC9674C536710C5C` | int p0, Any p1, Any p2, Any p3 | BOOL | kPaintRgbNative; The colour the game gives an item (its paint RGB native, 0xCC9674C536710C5C): false when it has none (not a colour).; (item, int* r, int* g, int* b) -> bool | [src/kerosene.h:313](../riptide/src/kerosene.h#L313) and 1 more |
 |  | `0xD46FFD61197283D9` | int p0, float p1, float p2 | BOOL |  | [src/lab.cpp:1398](../riptide/src/lab.cpp#L1398) |
 |  | `0xD91AA37E72B91618` | Entity p0, int p1 | void | kTakeOffNative; _0xD91AA37E72B91618 (Ped, item) is the script command that takes an item off (0x019E50C0, by the item's hash).; piece on; _0xD91AA37E72B91618 (Ped, item) takes an item off. | [src/metaped.cpp:40](../riptide/src/metaped.cpp#L40) |
-|  | `0xDB107A3FA834D989` | int p0, Vector3 p1, Entity p2, Vector3 p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, BOOL p12, BOOL p13, BOOL p14, BOOL p15, BOOL p16 | int | kAdd; ADD_DECAL: type, where, which way it's thrown, its side, size along that side, size across it, ? (1), red, green, blue, alpha, how long (seen in game 2026-12-22) | [src/flightfx.cpp:344](../riptide/src/flightfx.cpp#L344) |
+|  | `0xDB107A3FA834D989` | int p0, Vector3 p1, Entity p2, Vector3 p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, BOOL p12, BOOL p13, BOOL p14, BOOL p15, BOOL p16 | int | kAdd; ADD_DECAL: type, where, which way it's thrown, its side, size along that side, size across it, ? (1), red, green, blue, alpha, how long (seen in game 2026-12-22) | [src/flightfx.cpp:379](../riptide/src/flightfx.cpp#L379) |
 |  | `0xEA2BB98924C11E6C` | Entity p0, int p1, Any p2 | void | _REMOVE_PED_WEAPONS_OF_TYPE(ped, carry class) | [src/settings.cpp:44](../riptide/src/settings.cpp#L44) and 1 more |
 |  | `0xECCBF9DEA3198DF7` | int p0, Entity p1, Vector3 p2, Vector3 p3, float p4, BOOL p5, BOOL p6, BOOL p7, BOOL p8, int p9 | int |  | [src/drivetrain_tuning.h:213](../riptide/src/drivetrain_tuning.h#L213) |
 |  | `0xF8D9720AB9633C40` | Entity p0, int p1 | void | kFit; Fitting is the mod shop's way: what's in the slot off, the new part on (fit native 0xF8D9720AB9633C40), checked in its | [src/lab.cpp:1243](../riptide/src/lab.cpp#L1243) and 2 more |

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/portwatch/banner.jpg" alt="Riptide: the neon logo over three supercars on Ocean Beach" width="900"></p>
 
-<p align="center"><b>An all-in-one story-mode mod menu for GTA VI</b> &middot; <a href="https://fluxer.gg/EyETemWB">join the Fluxer server</a><br>
+<p align="center"><b>An all-in-one story-mode mod menu for GTA VI</b> &middot; <a href="https://discord.gg/UdTrCn8K4A">join the Discord</a> or the <a href="https://fluxer.gg/EyETemWB">Fluxer server</a><br>
 Xbox Series build 1.0.2.1 &middot; runs on <b>VODKA</b>, <b>LARP</b> (LarpCity) and <b>darner</b> &middot; a ViceHook plugin</p>
 
 <p align="center"><img src="docs/screenshots/menu-beach.jpg" alt="Riptide's main menu in game, on Ocean Beach" width="820"></p>
@@ -14,7 +14,18 @@ Kerosene's menu engine and spawner, and adds a lot on top. Story mode only: it n
 **Download:** grab the zip for your setup from [Releases](../../releases): `Riptide-<version>-vodka.zip` for VODKA,
 `Riptide-<version>-larp.zip` for LARP or `Riptide-<version>-darner.zip` for darner. Each has an `INSTALL.txt`.
 
-**Community:** help, bug reports and update news on the [Riptide Fluxer server](https://fluxer.gg/EyETemWB).
+**Community:** help, bug reports and update news on the [Riptide Discord](https://discord.gg/UdTrCn8K4A) and the [Riptide Fluxer server](https://fluxer.gg/EyETemWB). Videos on [YouTube](https://www.youtube.com/@RiptideMod).
+
+## What's new in 1.24
+
+- **Lift** (hold Y / Z as you fly and look at a vehicle): pick up a car, a truck or a plane and hold it over your head, on the
+  ground or in the air. Fly or walk with it, throw it (Y or X) or put it down (A / Space).
+- **Sonic Boom**: a cone of cloud bursts open round you as you break the sound barrier. It needs DLSS on.
+- **Planes keep flying** their own way while you hold on to them.
+- **The game's own physics** for everything you throw, swing or hammer: it tumbles, crumples and stays there. Bursting
+  through a vehicle (A), or hammering a car or truck (B), still blows it up.
+- **Target Ring** round what your next move will take, and it reaches much farther with something in your hands.
+- **Your camera stays yours**: no move turns it any more.
 
 ## What's new in 1.23
 
@@ -54,7 +65,6 @@ Kerosene's menu engine and spawner, and adds a lot on top. Story mode only: it n
   or burn it until it blows up.
 - **Laser eyes lock on** to what is in front of you, with a red ring round it, and blow up vehicles much faster.
 - **Sounds with a place in the world**: far away means quieter and later. New punch, impact and rubble sounds.
-- **Water spray** when you fly low and fast over water.
 - **Garage Delivery** lists every garage with each car on its own row, and cars come with their own paint, wheels and parts
   (new).
 
