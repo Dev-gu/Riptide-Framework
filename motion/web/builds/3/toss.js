@@ -55,7 +55,7 @@ export class Air {
   // A leg onto the ground. f: { p: the ankle, yaw, heel }, w
   leg(s, b, f, w, dt) {
     if (!(w > 0)) { this.kne[s] = null; return; } const R = this.rig, m = s === 'L' ? 1 : -1, hp = V.add(this.hips, this.hip(s, b)), toe = Q.rot(turnY(f.yaw), [m * .12, 0, 1]), o = two(hp, f.p, R.thigh, R.calf, V.add(toe, Q.rot(b.Pelvis, [m * .1, .1, .6]))), { thigh, calf } = legBones(o), foot = Q.mul(turnY(f.yaw), Q.axis([1, 0, 0], f.heel || 0));
-    const c0 = b[s + '_Calf'], rel = Q.mul(Q.conj(c0), b[s + '_Foot']), tor = Q.mul(Q.conj(c0), b[s + '_Toe0']); b[s + '_Thigh'] = nlerp(b[s + '_Thigh'], thigh, w); const c = b[s + '_Calf'] = nlerp(c0, calf, w); b[s + '_Foot'] = Q.mul(c, nlerp(rel, ankled(Q.mul(Q.conj(calf), foot)), w)); b[s + '_Toe0'] = Q.mul(c, nlerp(tor, Q.mul(Q.conj(calf), turnY(f.yaw)), w)); void dt;
+    const c0 = b[s + '_Calf'], rel = Q.mul(Q.conj(c0), b[s + '_Foot']), tor = Q.mul(Q.conj(c0), b[s + '_Toe0']); b[s + '_Thigh'] = nlerp(b[s + '_Thigh'], thigh, w); const c = b[s + '_Calf'] = nlerp(c0, calf, w); b[s + '_Foot'] = Q.mul(c, nlerp(rel, ankled(Q.mul(Q.conj(calf), foot)), w)); b[s + '_Toe0'] = Q.mul(c, nlerp(tor, Q.mul(Q.conj(calf), f.heel < 0 ? foot : turnY(f.yaw)), w)); void dt;
   }
   // hands and forearms that hold nothing come after what swings them (fight.js has the same)
   trail(dt) {

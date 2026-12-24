@@ -34,11 +34,11 @@ export class Hoist {
   }
   show(dt) {
     const w = this.lf; if (this.phase === 'fly') { const x = w.x; w.x = this.fl.x; w.root = heading(this.yaw, this.fl.lean.tilt, this.fl.lean.bank); this.bones = w.pose(); w.x = x; this.hips = V.add(this.pos, [0, this.fl.bob || 0, 0]); return; }
-    this.bones = w.build(dt, { floor: this.floor }); this.hips = w.hips; void nlerp; void ease;
+    this.bones = w.build(dt, { floor: this.floor }); this.hips = w.hips; if (w.trod) this.events.push('step'); void nlerp; void ease;
   }
 }
 export const LIFT_LIST = [
-  { id: 'liftcar', name: 'Car over his head', note: 'Hold Y at a car on the ground: down beside it, torn up by the sill, thrown up and caught overhead. He walks with it, then throws it.', shot: 'hoist', lift: { plane: 'car', how: 'car', base: .2, do: [[1.1, 'drive', [0, 0, 1.6]], [3.2, 'drive', [0, 0, 0]], [4, 'throw', [0, 14]]] } },
+  { id: 'liftcar', name: 'Car over his head', note: 'Hold Y at a car on the ground: down beside it, torn up by the sill, thrown up and caught overhead. He walks with it, then throws it.', shot: 'hoist', lift: { plane: 'car', how: 'car', base: .2, do: [[.8, 'drive', [0, 0, 2]], [3.2, 'face', 80], [3.2, 'drive', [1.97, 0, .35]], [6, 'drive', [0, 0, 0]], [6.9, 'throw', [80, 14]]] } },
   { id: 'liftfly', name: 'Up with the car', note: 'The same, and up into the air with it.', shot: 'hoist', lift: { plane: 'car', how: 'car', base: .2, do: [[.6, 'drive', [0, 6, 0]], [2, 'drive', [0, 3, 30]], [4.6, 'drive', [0, -9, 0]], [9.5, 'throw', [40, 10]]] } },
   { id: 'liftjet', name: 'Fighter from below', note: 'On the ground, with room under it: in under the belly, and pressed up.', shot: 'hoistfar', lift: { plane: 'fighter', how: 'under', base: 1.35, do: [[1, 'drive', [0, 6, 0]], [2.6, 'drive', [0, 2, 34]], [5.4, 'throw', [0, 10]]] } },
   { id: 'liftheli', name: 'Helicopter in the air', note: 'Hold Y at something in the air: under it, both palms on its belly, and it is his.', shot: 'hoistfar', lift: { plane: 'heli', how: 'air', do: [[1.6, 'drive', [0, 0, 32]], [4.4, 'throw', [-50, 5]]] } },
